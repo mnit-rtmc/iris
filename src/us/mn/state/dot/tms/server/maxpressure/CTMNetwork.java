@@ -98,6 +98,36 @@ public class CTMNetwork {
 
     }
 
+    /** Get the number of vehicles on the mainline upstream of the center
+     * merge (veh), for testing */
+    public double getUpstreamOccupancy(){
+        double total = 0;
+        CTMLink l = center_merge.inc_mainline;
+        while(l != null){
+            total += l.getOccupancy();
+            l = l.start.getMainlineIn();
+        }
+        return total;
+    }
+
+    /** Get the number of vehicles on the mainline downstream of the center
+     * merge (veh), for testing */
+    public double getDownstreamOccupancy(){
+        double total = 0;
+        CTMLink l = center_merge.out;
+        while(l != null){
+            total += l.getOccupancy();
+            l = l.end.getMainlineOut();
+        }
+        return total;
+    }
+
+    /** Get the number of vehicles waiting to merge from the center
+     * on-ramp (veh), for testing */
+    public double getOnrampOccupancy(){
+        return center_merge.inc_ramp.queue;
+    }
+
     public double getDownstreamReceivingFlow(){
         // estimated value of receiving flow * number of CTM time steps
 
