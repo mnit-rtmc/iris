@@ -27,99 +27,101 @@ import static us.mn.state.dot.tms.server.maxpressure.CTMNetwork.EPSILON;
  * @author Michael Levin
  */
 public class EntranceLink extends SimLink {
-    // this acts like a point queue 
+    // this acts like a point queue
 
-    protected SamplerSet det; 
-    
+    protected SamplerSet det;
+
+    /** Cumulative detector count (veh), for testing */
     private double cc;
     public double entered;
     public double actual_entered;
-    
+
     private double S_base;
-    
+
     protected double queue;
 
     public EntranceLink(R_NodeImpl det_rnode, SamplerSet det){
+        this(det_rnode, det, 1900);
+    }
+
+    /** @param Q ramp capacity (veh/hr), used by the merge model */
+    public EntranceLink(R_NodeImpl det_rnode, SamplerSet det, double Q){
         start = new DummyNode(det_rnode);
         this.det = det;
-        Q = 1900; // ramp capacity
+        this.Q = Q;
         S_base = 0;
         queue = 0;
     }
-    
+
     public String toString(){
         return start.getName();
     }
-    
+
     public double getOccupancy(){
-        return queue; // should not have occupancy. 
+        return queue; // should not have occupancy.
         // After every STEP_SECONDS all entering flow (as recorded by sensor) is moved to CTM link.
         // occupancy happens only when CTM link is full
     }
-    
+
     public double getReceivingFlow(){
         return 0; // should never be used
     }
-    
+
     public double getSendingFlow(){
         queue += S_base;
         return queue;
     }
-    
+
     public void propagateExcessRemovedFlow(double y){
         // ignore y. Propagate remove_carry
         queue -= y;
     }
-    
+
     public void propagateExcessAddedFlow(){
         if(queue > EPSILON){
             queue -= end.getMainlineOut().cleanupAddFlow(queue);
         }
     }
-    
+
     public void prepare(long stamp, int PERIOD_MS){
-        
-        
+
+
         actual_entered = 0;
-        
+
         entered = det.getVehCount(stamp, PERIOD_MS);
-        
+
         if(entered >= 0){
-        
             cc += entered;
         }
         else{
             // entrance detector is giving bad data (probably -1)
             entered = 0;
         }
-        
+
         S_base = entered * CTM_DT / STEP_SECONDS;
     }
-    
+
     public String getName(){
         return start.getName();
     }
-    
+
+    /** Get the cumulative detector count (veh), for testing */
     public double getDetCumulativeCount(){
         return cc;
     }
-    
-    public double getOccupancyChange(){
-        return S_base;
-    }
-    
+
     public void update(){
-        
+
     }
-    
+
     public void step(){
         // nothing to do here
     }
-    
+
     public void addFlow(double y){
         // do nothing
     }
-    
+
     public void removeFlow(double y){
         // remove as much as possible, but add_carry should not be negative
         actual_entered += y;
