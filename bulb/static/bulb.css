@@ -55,17 +55,42 @@ img {
   object-fit: contain;
   max-width: 100%;
 }
-imput {
+input {
   padding: 0.2rem;
 }
 button,
 input,
 select,
 textarea {
+  font-family: inherit;
+}
+
+#focus-controls div,
+#focus-controls button,
+#focus-controls label,
+#iris-controls div,
+#iris-controls button,
+#iris-controls label {
+  vertical-align: center;
+  text-align: center;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  padding: .3rem !important;
+  margin: 0 !important;
+}
+#ptz-controls > div:not(:first-child) div.button {
+  aspect-ratio: 1 / 1;
+}
+button,
+div.button,
+input,
+select,
+textarea {
   font-size: 100%;
   margin: 0.1rem;
 }
-button {
+button,
+div.button {
   appearance: none;
   display: inline-block;
   border: 1px solid #888;
@@ -76,13 +101,16 @@ button {
   color: black;
   cursor: pointer;
 }
-button:hover {
+button:hover,
+div.button:hover {
   background-color: #ccc;
 }
-button:active {
+button:active,
+div.button:active {
   background-color: #bbb;
 }
-button:disabled {
+button:disabled,
+div.button:disabled {
   background-color: #ccc;
   color: #888;
 }
@@ -1103,12 +1131,13 @@ label:has(+ #sb-resource) {
   width: 1.5rem;
 }
 .preset-buttons button,
-#ptz-controls button,
-#lens-controls button {
+#ptz-controls div.button {
   margin: 0;
   padding: 0;
   height: 100%;
   width: 100%;
+  text-align: center;
+  align-content: center;
 }
 #preset-mode-toggle.default {
   box-shadow: inherit;
@@ -1133,11 +1162,16 @@ li.placeholder {
 .joystick {
   background-color: #788;
   box-shadow: inset 0 0 1em #448;
-  border-radius: 100%;
-  cursor: pointer;
+  border-radius: 100% !important;
+  cursor: grab;
   height: 100%;
   width: 100%;
+  aspect-ratio: 1 / 1;
   user-select: none;
+}
+.joystick:active,
+body:has(.joystick:active) {
+  cursor: grabbing !important;
 }
 #joystick-status {
   color: #448;

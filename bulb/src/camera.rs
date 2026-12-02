@@ -385,22 +385,22 @@ impl Camera {
         div.id("ptz-controls");
         let mut row = div.div();
         row.class("row");
-        row.button()
+        row.div()
             .id("ptz-zoom-out")
-            .r#type("button")
+            .class("button")
             .cdata("-")
             .close();
-        row.button().id("ptz-zoom-in").r#type("button").cdata("+");
+        row.div().id("ptz-zoom-in").class("button").cdata("+");
         row.close();
         row = div.div();
         row.class("row");
-        row.button().id("ptz-tilt-up").r#type("button").cdata("↑");
+        row.div().id("ptz-tilt-up").class("button").cdata("↑");
         row.close();
         row = div.div();
         row.class("row");
-        row.button()
+        row.div()
             .id("ptz-pan-left")
-            .r#type("button")
+            .class("button")
             .cdata("←")
             .close();
         let uri = self.enc_address.as_deref().unwrap_or("No enc_address");
@@ -414,11 +414,11 @@ impl Camera {
             "{\"ptz\":[{},{},{}]{}}",
             &fields_direct,
         );
-        row.button().id("ptz-pan-right").r#type("button").cdata("→");
+        row.div().id("ptz-pan-right").class("button").cdata("→");
         row.close();
         row = div.div();
         row.class("row");
-        row.button().id("ptz-tilt-down").r#type("button").cdata("↓");
+        row.div().id("ptz-tilt-down").class("button").cdata("↓");
         row.close();
         div.input()
             .id("ptz-speed")
@@ -441,19 +441,19 @@ impl Camera {
 
         let mut row = div.div();
         row.class("row");
-        row.span().cdata("Focus").close();
+        row.label().cdata("Focus: ").close();
         let mut focus_div = row.div();
         focus_div.id("focus-controls");
         focus_div
-            .button()
+            .div()
             .id("focus-near")
-            .r#type("button")
+            .class("button")
             .cdata("Near")
             .close();
         focus_div
-            .button()
+            .div()
             .id("focus-far")
-            .r#type("button")
+            .class("button")
             .cdata("Far")
             .close();
         focus_div
@@ -465,19 +465,19 @@ impl Camera {
 
         row = div.div();
         row.class("row");
-        row.span().cdata("Iris").close();
+        row.label().cdata("Iris: ").close();
         let mut iris_div = row.div();
         iris_div.id("iris-controls");
         iris_div
-            .button()
+            .div()
             .id("iris-open")
-            .r#type("button")
+            .class("button")
             .cdata("Open")
             .close();
         iris_div
-            .button()
+            .div()
             .id("iris-close")
-            .r#type("button")
+            .class("button")
             .cdata("Close")
             .close();
         iris_div
@@ -489,7 +489,7 @@ impl Camera {
 
         row = div.div();
         row.class("row");
-        row.span().cdata("Wiper").close();
+        row.label().cdata("Wiper: ").close();
         row.button()
             .id("camera-wiper")
             .r#type("button")
@@ -498,7 +498,7 @@ impl Camera {
 
         row = div.div();
         row.class("row");
-        row.span().cdata("Reset/Reboot").close();
+        row.label().cdata("Reset/Reboot: ").close();
         row.button()
             .id("rq_reset")
             .class("long-press")
@@ -574,7 +574,7 @@ impl Camera {
             }
             if access_level >= AccessLevel::Operate {
                 let mut div = tree.root::<html::Div>();
-                div.class("row");
+                div.id("camera-controls").class("row");
                 self.to_html_ptz_controls(anc, &mut div);
                 self.to_html_misc_controls(anc, &mut div);
                 self.to_html_ptz_presets(anc, &mut div);
@@ -999,8 +999,7 @@ impl Card for Camera {
     /// Check if an event type is handled for a card view
     fn is_event_handled(view: View, id: &str, tp: EventTp) -> bool {
         match (view, tp) {
-            (_, EventTp::Click(true)) => true,
-            (_, EventTp::Click(false)) => {
+            (_, EventTp::Click(_)) => {
                 match id {
                     // handled by mouse event listener, prevent click:
                     "ptz-pan-left" | "ptz-pan-right" | "ptz-tilt-up"

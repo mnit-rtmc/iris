@@ -193,39 +193,29 @@ fn handle_mouse_ev(me: MouseEvent, target: &Element) {
         log::error!("handle_mouse_ev, unknown event: {me:?}");
         return;
     };
-    // check for "grab" events
-    if (me.buttons() & 1 == 1 || tp == MouseTp::Up)
-        && handle_grab(&me, tp, target)
-    {
+
+    // Ignore if not primary button, or not a mouseup
+    if !(me.buttons() & 1 == 1 || tp == MouseTp::Up) {
         return;
     }
-    // check for card events
-    if me.buttons() & 1 == 1 {
-        handle_mouse_card(target.id(), tp);
+
+    // check for "grab" events
+    if handle_grab(&me, tp, target) {
+        return;
     }
+
+    // check for card events
+    handle_mouse_card(target.id(), tp);
+
     // check for "joystick" events
-    if me.buttons() & 1 == 1 || tp == MouseTp::Up {
-        match tp {
-            MouseTp::Up | MouseTp::Move => {
-                let sticks =
-                    Doc::get().0.get_elements_by_class_name("joystick");
-                for i in 0..sticks.length() {
-                    if let Some(stick) = sticks.item(i) {
-                        // x and y ignored by mouseup, but not mousemove
-                        spawn_future(joystick::handle_mouse_event(
-                            stick.id(),
-                            tp,
-                            me.x(),
-                            me.y(),
-                        ));
-                    }
-                }
-            }
-            MouseTp::Down => {
-                if Some("joystick") == target.get_attribute("class").as_deref()
-                {
+    match tp {
+        MouseTp::Up | MouseTp::Move => {
+            let sticks = Doc::get().0.get_elements_by_class_name("joystick");
+            for i in 0..sticks.length() {
+                if let Some(stick) = sticks.item(i) {
+                    // x and y ignored by mouseup, but not mousemove
                     spawn_future(joystick::handle_mouse_event(
-                        target.id(),
+                        stick.id(),
                         tp,
                         me.x(),
                         me.y(),
@@ -233,13 +223,25 @@ fn handle_mouse_ev(me: MouseEvent, target: &Element) {
                 }
             }
         }
+        MouseTp::Down => {
+            if Some("joystick") == target.get_attribute("class").as_deref() {
+                spawn_future(joystick::handle_mouse_event(
+                    target.id(),
+                    tp,
+                    me.x(),
+                    me.y(),
+                ));
+            }
+        }
     }
 }
 
-/// Handle "grab" events
+/// Handle a "grab" event on an element, return `true` if a grab is handled
 fn handle_grab(me: &MouseEvent, tp: MouseTp, target: &Element) -> bool {
-    // check for "grandparent" element of grab-handle
-    if let Some("grab-handle") = target.get_attribute("class").as_deref()
+    if tp == MouseTp::Down
+        && target
+            .get_attribute("class")
+            .is_some_and(|o| o.contains("grab-handle"))
         && let Some(Ok(parent)) =
             target.parent_element().map(|e| e.dyn_into::<HtmlElement>())
         && let Some(Ok(card)) =
