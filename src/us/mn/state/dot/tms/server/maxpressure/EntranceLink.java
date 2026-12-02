@@ -31,6 +31,8 @@ public class EntranceLink extends SimLink {
 
     protected SamplerSet det;
 
+    /** Cumulative detector count (veh), for testing */
+    private double cc;
     public double entered;
     public double actual_entered;
 
@@ -88,7 +90,10 @@ public class EntranceLink extends SimLink {
 
         entered = det.getVehCount(stamp, PERIOD_MS);
 
-        if(entered < 0){
+        if(entered >= 0){
+            cc += entered;
+        }
+        else{
             // entrance detector is giving bad data (probably -1)
             entered = 0;
         }
@@ -98,6 +103,11 @@ public class EntranceLink extends SimLink {
 
     public String getName(){
         return start.getName();
+    }
+
+    /** Get the cumulative detector count (veh), for testing */
+    public double getDetCumulativeCount(){
+        return cc;
     }
 
     public void update(){

@@ -46,6 +46,32 @@ public class CTMNetwork {
         return center_merge.out.getDensity() > center_merge.out.getCriticalDensity();
     }
 
+    /** Get the total number of vehicles in the CTM (veh), for testing */
+    public double getTotalOccupancy(){
+        double total = 0;
+        for(SimLink l : links){
+            total += l.getOccupancy();
+        }
+        return total;
+    }
+
+    /** Get the number of vehicles in the network from detector counts:
+     * cumulative entering minus cumulative exiting (veh), for testing.
+     * Compare with getTotalOccupancy to check CTM conservation. */
+    public double getDetOccupancy(long stamp, int PER_MS){
+        double inc = 0;
+        double out = 0;
+        for(SimLink l : links){
+            if(l instanceof EntranceLink){
+                inc += ((EntranceLink)l).getDetCumulativeCount();
+            }
+            else if(l instanceof ExitLink){
+                out += ((ExitLink)l).getDetCumulativeCount();
+            }
+        }
+        return inc - out;
+    }
+
     public double getUpstreamSendingFlow(){
         //return center_merge.inc_mainline.getSendingFlow();
 
