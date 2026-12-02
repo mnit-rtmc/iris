@@ -25,14 +25,13 @@ import static us.mn.state.dot.tms.server.maxpressure.CTMNetwork.EPSILON;
 public class CTMLink extends SimLink {
     protected double K; // jam density
     protected double w; // congested wave speed
-    
+
     protected double v; // free flow speed
     protected int lanes;
 
     protected double cell_len;
 
     protected Cell[] cells;
-
 
     public CTMLink(double L, int lanes, double v, double Q, double w, double K){
         this.L = L;
@@ -42,11 +41,12 @@ public class CTMLink extends SimLink {
         this.w = w;
         this.K = K;
 
-        // want cell length to be approximately v * dt
-        cell_len = v * MaxPressureAlgorithm.CTM_DT / 3600;
-        // but the cell length must be at least v*dt to avoid CFL condition
+        // Cells must be at least v*dt long (CFL condition), so use as many
+        // cells as fit, then stretch them to cover exactly the link length L.
+        // A link shorter than v*dt gets one cell of length L; Cell limits its
+        // sending/receiving flows by the cell length in that case.
         int ncells = Math.max(1, (int)Math.floor(L / (v * MaxPressureAlgorithm.CTM_DT / 3600.0)));
-        // minimum of 1 cell
+        cell_len = L / ncells;
 
         cells = new Cell[ncells];
 
@@ -54,54 +54,50 @@ public class CTMLink extends SimLink {
             cells[i] = new Cell(this);
         }
     }
-    
+
     public void propagateExcessRemovedFlow(double y){
         for(int i = cells.length-1; i >= 0; i--){
             double removed = Math.min(y, cells[i].getOccupancy());
             cells[i].addOccupancy(-removed);
-            
+
             y -= removed;
-            
+
             if(y < EPSILON){
                 break;
             }
         }
-        
+
         // even if y=0, keep going because the start node may be a diverge with an exit link
         start.propagateExcessRemovedFlow(y);
     }
-    
+
     public double getOccupancyChange(){
         return 0;
     }
-    
+
     public double getDensity(){
         return getOccupancy() / (cell_len * cells.length);
     }
-    
+
     public double getAvgDensity(){
         return getDensity()/lanes;
     }
-    
+
     public double cleanupAddFlow(double y){
         double total_added = 0;
-        
+
         for(int i = 0; i < cells.length; i++){
             double added = Math.min(y, cells[i].getMaxOccupancy() - cells[i].getOccupancy());
             cells[i].addOccupancy(added);
-            
+
             total_added += added;
             y -= added;
-            
+
             if(y < EPSILON){
                 break;
             }
         }
         return total_added;
-    }
-    
-    public int getNumCells(){
-        return cells.length;
     }
 
     public double getOccupancy(){
@@ -113,7 +109,7 @@ public class CTMLink extends SimLink {
 
         return total_n;
     }
-    
+
     public void prepare(long stamp, int PERIOD_MS){
         // nothing to do here
     }
@@ -127,36 +123,36 @@ public class CTMLink extends SimLink {
 
         // if y > occupancy, propagate backwards
         while(y > EPSILON && idx >= 0){
-            
+
             Cell cell = cells[idx];
             double remove = Math.min(y, cell.getOccupancy());
 
             cell.addOccupancy(-remove);
             y -= remove;
-            
+
             idx --;
         }
-        
+
         // if y > 0 still after removing from all cells of this link, attempt to go to upstream link
         // use the existing propagate excess removed flow method
         if(y > EPSILON){
             this.start.propagateExcessRemovedFlow(y);
         }
-        
+
     }
-    
+
     public double getCleanupMaxAdd(){
         double total = 0;
-        
+
         for(Cell c : cells){
             total += c.getMaxOccupancy() - c.getOccupancy();
         }
         return total;
     }
-    
+
     public double getCleanupMaxRemove(){
         double total = 0;
-        
+
         for(Cell c : cells){
             total += c.getOccupancy();
         }
@@ -174,7 +170,7 @@ public class CTMLink extends SimLink {
     public double getReceivingFlow(){
         return cells[0].getReceivingFlow();
     }
-    
+
     public double getCriticalDensity(){
         return Q / v;
     }

@@ -24,11 +24,11 @@ import us.mn.state.dot.tms.server.R_NodeImpl;
  */
 public class SeriesNode extends SimNode {
     protected SimLink inc, out;
-    
+
     public SeriesNode(R_NodeImpl rnode){
         super(rnode);
     }
-    
+
     public SeriesNode(R_NodeImpl rnode, CTMLink inc, ExitLink out){
         super(rnode);
         this.inc = inc;
@@ -36,18 +36,26 @@ public class SeriesNode extends SimNode {
         inc.end = this;
         out.start = this;
     }
+    /** Lane change between two mainline links; the outgoing link is set
+     * later with setMainlineOut. */
+    public SeriesNode(R_NodeImpl rnode, CTMLink inc){
+        super(rnode);
+        this.inc = inc;
+        inc.end = this;
+    }
+
     public SeriesNode(R_NodeImpl rnode, EntranceLink inc){
         super(rnode);
         this.inc = inc;
         this.out = out;
         inc.end = this;
-        
+
     }
-    
+
     public void propagateExcessRemovedFlow(double y){
         inc.propagateExcessRemovedFlow(y);
     }
-    
+
     public String toString(){
         if(inc instanceof EntranceLink){
             return ((EntranceLink)inc).getName()+" [entrance]\n\t"+super.toString()+" [series]";
@@ -60,22 +68,22 @@ public class SeriesNode extends SimNode {
             return super.toString();
         }
     }
-    
+
     public void setMainlineOut(CTMLink out){
         this.out = out;
         out.start = this;
     }
-    
+
     public CTMLink getMainlineIn(){
         if(inc instanceof CTMLink){
             return (CTMLink)inc;
         }
         else{
-            // this may be null at the start of the network where out is CTMLink and inc is 
+            // this may be null at the start of the network where out is CTMLink and inc is
             return null;
         }
     }
-    
+
     public CTMLink getMainlineOut(){
         if(out instanceof CTMLink){
             return (CTMLink)out;
@@ -85,13 +93,13 @@ public class SeriesNode extends SimNode {
             return null;
         }
     }
-    
+
     public void step(){
         double S = inc.getSendingFlow();
         double R = out.getReceivingFlow();
-        
+
         double y = 0;
-        
+
         if(out instanceof ExitLink){
             y = R;
         }
@@ -101,6 +109,6 @@ public class SeriesNode extends SimNode {
         inc.removeFlow(y);
         out.addFlow(y);
     }
-    
-    
+
+
 }
