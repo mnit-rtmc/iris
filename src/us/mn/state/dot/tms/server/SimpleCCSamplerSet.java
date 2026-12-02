@@ -68,10 +68,10 @@ public class SimpleCCSamplerSet implements VehicleSampler {
             if (c >= 0) {
                 count += c;
                 n_count++;
-            } 
+            }
         }
         return (n_count > 0)
-              ? Math.round(count * (sampler.samplers.size() / n_count))
+              ? Math.round((float) count * sampler.samplers.size() / n_count)
               : MISSING_DATA;
     }
 
@@ -97,6 +97,11 @@ public class SimpleCCSamplerSet implements VehicleSampler {
 
     public boolean isPerfect() {
         return sampler.isPerfect();
+    }
+
+    /** Check if there are no detectors in this set */
+    public boolean isEmpty() {
+        return sampler.size() == 0;
     }
 
     public String toString(){

@@ -111,7 +111,7 @@ public class MaxPressureEvent extends BaseEvent {
 		this.upstream_density_detected = upstream_density_detected;
 		this.upstream_density_estimated = upstream_density_estimated;
 		this.downstream_density_detected = downstream_density_detected;
-		this.downstream_density_estimated = upstream_density_estimated;
+		this.downstream_density_estimated = downstream_density_estimated;
 		this.upstream_weight = upstream_weight;
 		this.downstream_weight = downstream_weight;
 		this.ramp_weight = ramp_weight;

@@ -17,7 +17,7 @@ package us.mn.state.dot.tms.server.maxpressure;
 import us.mn.state.dot.tms.server.R_NodeImpl;
 
 /**
- * This is used as the start and end of the CTM network. 
+ * This is used as the start and end of the CTM network.
  * It's a dummy node because at the start and end, the detectors will determine inflows/outflows.
  * @author Michael Levin
  */
@@ -26,31 +26,21 @@ public class DummyNode extends SimNode {
     public DummyNode(R_NodeImpl rnode) {
         super(rnode);
     }
-    
+
     public void propagateExcessRemovedFlow(double y){
         // do nothing
     }
- 
+
     public void setMainlineOut(CTMLink out){
         // do nothing
     }
     public CTMLink getMainlineOut(){
         return null;
     }
-    
+
     public CTMLink getMainlineIn(){
         return null;
     }
-    
-    public double removeFlowCleanup(double y){
-        return 0;
-    }
-    
-    public double addFlowCleanup(double y){
-        return 0;
-    }
-    
-    public void cleanup(){}
-    
+
     public void step(){}
 }
