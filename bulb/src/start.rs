@@ -194,6 +194,14 @@ fn handle_mouse_ev(me: MouseEvent, target: &Element) {
         return;
     };
 
+    // If card is dismissed (non-card clicked), clear view
+    if tp == MouseTp::Down
+        && !target.closest(".card-expanded").is_ok_and(|c| c.is_some())
+        && !target.closest(".card-compact").is_ok_and(|c| c.is_some())
+    {
+        let _ = LocalStorage::CardView.unmap();
+    }
+
     // Ignore if not primary button, or not a mouseup
     if !(me.buttons() & 1 == 1 || tp == MouseTp::Up) {
         return;
@@ -419,6 +427,7 @@ fn handle_input_enter(id: String) {
 
 /// Handle login button press
 pub async fn handle_login() -> Result<()> {
+    let _ = LocalStorage::CardView.unmap();
     let doc = Doc::new()?;
     if let (Some(user), Some(pass)) = (
         doc.input_parse::<String>("login_user"),
