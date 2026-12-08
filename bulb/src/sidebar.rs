@@ -169,7 +169,7 @@ fn set_card_layout(id: &str) -> Result<()> {
     let card = Doc::get().elem::<HtmlElement>(id)?;
     clear_card_layout(&card);
     card.class_list().add_1(layout)?;
-    let _ = LocalStorage::CardLayout.set(layout);
+    LocalStorage::CardLayout.set(layout);
     Ok(())
 }
 
@@ -230,7 +230,7 @@ pub async fn change_sidebar_loc(left: bool) -> Result<()> {
         side_pane.class_list().replace("right", "left")?;
         map_controls.class_list().replace("left", "right")?;
 
-        LocalStorage::SidebarLoc.set("left")?;
+        LocalStorage::SidebarLoc.set("left");
     } else {
         show_btn.set_inner_text("🞀");
         hide_btn.set_inner_text("🞂");
@@ -238,7 +238,7 @@ pub async fn change_sidebar_loc(left: bool) -> Result<()> {
         side_pane.class_list().replace("left", "right")?;
         map_controls.class_list().replace("right", "left")?;
 
-        LocalStorage::SidebarLoc.set("right")?;
+        LocalStorage::SidebarLoc.set("right");
     }
 
     Ok(())
@@ -352,7 +352,7 @@ fn handle_event(id: String, tp: EventTp) {
 
 /// Handle selected resource change
 pub fn handle_res_change() {
-    let _ = LocalStorage::CardView.unmap();
+    LocalStorage::CardView.unmap();
     let query = match selected_resource() {
         Some(res) => QueryParam::new().with_res(res),
         None => QueryParam::new(),
@@ -769,7 +769,7 @@ fn handle_card_view_ev() {
     if let Some(cv) = app::expanded_view()
         && let Some(view) = card_view_value()
     {
-        let _ = LocalStorage::CardView.set(view.as_str());
+        LocalStorage::CardView.set(view.as_str());
         spawn_future(replace_card(cv.with_view(view), ""));
     }
 }

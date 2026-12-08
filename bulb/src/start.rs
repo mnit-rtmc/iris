@@ -199,7 +199,7 @@ fn handle_mouse_ev(me: MouseEvent, target: &Element) {
         && !target.closest(".card-expanded").is_ok_and(|c| c.is_some())
         && !target.closest(".card-compact").is_ok_and(|c| c.is_some())
     {
-        let _ = LocalStorage::CardView.unmap();
+        LocalStorage::CardView.unmap();
     }
 
     // Ignore if not primary button, or not a mouseup
@@ -302,7 +302,7 @@ fn do_handle_grab(me: &MouseEvent, tp: MouseTp, target: HtmlElement) {
         MouseTp::Up => {
             let _ = target.remove_attribute("data-grabbed");
             if let Some(l) = target.get_attribute("style") {
-                let _ = LocalStorage::CardLayout.set(l);
+                LocalStorage::CardLayout.set(l);
             }
         }
     };
@@ -360,7 +360,7 @@ pub fn add_resize_observer(el: &Element) -> Result<()> {
                     == Some("card-expanded")
                     && let Some(l) = m.target().get_attribute("style")
                 {
-                    let _ = LocalStorage::CardLayout.set(l);
+                    LocalStorage::CardLayout.set(l);
                 }
             }
         });
@@ -427,7 +427,7 @@ fn handle_input_enter(id: String) {
 
 /// Handle login button press
 pub async fn handle_login() -> Result<()> {
-    let _ = LocalStorage::CardView.unmap();
+    LocalStorage::CardView.unmap();
     let doc = Doc::new()?;
     if let (Some(user), Some(pass)) = (
         doc.input_parse::<String>("login_user"),
