@@ -577,13 +577,29 @@ impl LocalStorage {
     }
 
     /// Set a key/value pair in localStorage
-    pub fn set<T: Into<String>>(self, v: T) -> Result<()> {
-        Ok(Self::local_storage()?.set_item(&self.to_string(), &v.into())?)
+    pub fn set<T: Into<String>>(self, v: T) {
+        Self::local_storage().map_or_else(
+            |e| log::warn!("Couldn't fetch localStorage: {e:?}"),
+            |s| {
+                let r = s.set_item(&self.to_string(), &v.into());
+                if let Err(e) = r {
+                    log::warn!("Couldn't set item in localStorage: {e:?}");
+                }
+            },
+        );
     }
 
     /// Unmap a key in localStorage
-    pub fn unmap(self) -> Result<()> {
-        Ok(Self::local_storage()?.remove_item(&self.to_string())?)
+    pub fn unmap(self) {
+        Self::local_storage().map_or_else(
+            |e| log::warn!("Couldn't fetch localStorage: {e:?}"),
+            |s| {
+                let r = s.remove_item(&self.to_string());
+                if let Err(e) = r {
+                    log::warn!("Couldn't remove item from localStorage: {e:?}");
+                }
+            },
+        );
     }
 }
 
