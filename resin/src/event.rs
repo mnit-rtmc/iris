@@ -11,7 +11,7 @@
 // GNU General Public License for more details.
 //
 use crate::error::Result;
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use jiff::civil::Date;
 use jiff::tz::TimeZone;
 use mag::{Length, Speed, length, time};
@@ -23,7 +23,7 @@ use tokio::io::AsyncWriteExt;
 
 /// Time stamp
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
-pub struct Stamp(Zoned);
+pub struct Stamp(ZonedDateTime);
 
 /// Timestamp mode
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -120,14 +120,14 @@ impl Stamp {
 
     /// Get stamp of the current time
     pub fn now() -> Self {
-        Stamp(Zoned::now())
+        Stamp(ZonedDateTime::now())
     }
 
     /// Get stamp at midnight of the given date
     pub fn try_from_date(date: &str) -> Option<Self> {
         if let Some(date) = parse_date(date) {
             let dt = date.at(0, 0, 0, 0);
-            if let Ok(zoned) = dt.to_zoned(TimeZone::system()) {
+            if let Ok(zoned) = dt.to_zoned_datetime(TimeZone::system()) {
                 return Some(Stamp(zoned));
             }
         }
@@ -431,7 +431,8 @@ mod test {
     #[test]
     fn tod() {
         const MS: u32 = (11 * 60 * 60 * 1000) + (37 * 60 * 1000);
-        let ts: Zoned = "2025-12-10 10:20[America/Chicago]".parse().unwrap();
+        let ts: ZonedDateTime =
+            "2025-12-10 10:20[America/Chicago]".parse().unwrap();
         let stamp = Stamp(ts).with_ms_since_midnight(MS);
         assert_eq!(
             stamp,
@@ -441,7 +442,8 @@ mod test {
 
     #[test]
     fn rfc3339() {
-        let ts: Zoned = "2025-12-10 10:20[America/Chicago]".parse().unwrap();
+        let ts: ZonedDateTime =
+            "2025-12-10 10:20[America/Chicago]".parse().unwrap();
         let val = Stamp(ts).rfc3339();
         assert_eq!(val, "2025-12-10T10:20:00-06:00");
     }
@@ -449,7 +451,8 @@ mod test {
     #[test]
     fn sensor_event() {
         const MS: i64 = (14 * 60 * 60 * 1000) + (53 * 60 * 1000);
-        let stamp: Zoned = "2025-12-02 14:53[America/Chicago]".parse().unwrap();
+        let stamp: ZonedDateTime =
+            "2025-12-02 14:53[America/Chicago]".parse().unwrap();
         let ev = VehEvent::default()
             .with_stamp_mode(Stamp(stamp), Mode::SensorRecorded)
             .with_length_m(3.0)
@@ -464,7 +467,8 @@ mod test {
     #[test]
     fn server_event() {
         const MS: i64 = (8 * 60 * 60 * 1000) + (25 * 60 * 1000);
-        let stamp: Zoned = "2025-12-11 08:25[America/Chicago]".parse().unwrap();
+        let stamp: ZonedDateTime =
+            "2025-12-11 08:25[America/Chicago]".parse().unwrap();
         let ev = VehEvent::default()
             .with_stamp_mode(Stamp(stamp), Mode::ServerRecorded)
             .with_gap(true)

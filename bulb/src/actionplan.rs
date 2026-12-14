@@ -28,7 +28,7 @@ use crate::util::{
 };
 use crate::view::View;
 use hatmil::{Tree, html};
-use jiff::{Zoned, civil::Date};
+use jiff::{ZonedDateTime, civil::Date};
 use resources::Res;
 use serde::Deserialize;
 use std::borrow::Cow;
@@ -377,7 +377,7 @@ impl ActionPlan {
         }
         ul.close();
         details.close();
-        let today = Zoned::now().date();
+        let today = ZonedDateTime::now().date();
         if anc.has_active_phase_actions(&today) {
             let mut details = tree.root::<html::Details>();
             details

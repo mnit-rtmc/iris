@@ -17,7 +17,7 @@ use crate::fetch::Action;
 use crate::planphase::PlanPhase;
 use crate::util::Doc;
 use hatmil::{Tree, html};
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use jiff::civil::{Date, DateTime};
 use resources::Res;
 use serde::Deserialize;
@@ -99,7 +99,7 @@ fn is_clock_time_valid(params: &str) -> bool {
 /// Check if date-time condition is valid
 fn is_date_time_valid(params: &str) -> bool {
     if let Ok(dt) = params.parse::<DateTime>() {
-        return dt >= Zoned::now().datetime();
+        return dt >= ZonedDateTime::now().datetime();
     }
     false
 }
@@ -172,7 +172,7 @@ impl PhaseAction {
             && let Some(params) = &self.params
             && let Ok(dt) = params.parse::<DateTime>()
         {
-            return dt < Zoned::now().datetime();
+            return dt < ZonedDateTime::now().datetime();
         }
         false
     }
@@ -473,7 +473,7 @@ impl PhaseAction {
             1 => input.r#type("time"),
             // date-time
             2 => {
-                match Zoned::now()
+                match ZonedDateTime::now()
                     .datetime()
                     .with()
                     .second(0)
