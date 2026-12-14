@@ -1,6 +1,6 @@
 /*
  * IRIS -- Intelligent Roadway Information System
- * Copyright (C) 2022-2023  Minnesota Department of Transportation
+ * Copyright (C) 2022-2026  Minnesota Department of Transportation
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,6 +23,7 @@ import static us.mn.state.dot.tms.server.comm.ntcip.mib1201.MIB1201.*;
 import us.mn.state.dot.tms.server.comm.snmp.ASN1Enum;
 import us.mn.state.dot.tms.server.comm.snmp.ASN1Integer;
 import us.mn.state.dot.tms.server.comm.snmp.ASN1String;
+import us.mn.state.dot.tms.server.comm.snmp.NoSuchName;
 
 /**
  * Operation to query the hardware/software modules.
@@ -52,7 +53,15 @@ public class OpQueryModules extends OpNtcip {
 		@SuppressWarnings("unchecked")
 		protected Phase poll(CommMessage mess) throws IOException {
 			mess.add(mod_table.modules);
-			mess.queryProps();
+			try {
+				mess.queryProps();
+			}
+			catch (NoSuchName e) {
+				mod_table.modules.setInteger(0);
+				logError("globalMaxModules: " +
+					e.getMessage());
+				return null;
+			}
 			logQuery(mod_table.modules);
 			return nextRow();
 		}
