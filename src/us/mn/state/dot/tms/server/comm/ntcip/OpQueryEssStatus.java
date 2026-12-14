@@ -1,7 +1,7 @@
 /*
  * IRIS -- Intelligent Roadway Information System
  * Copyright (C) 2017 Iteris Inc.
- * Copyright (C) 2019-2025  Minnesota Department of Transportation
+ * Copyright (C) 2019-2026  Minnesota Department of Transportation
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -304,7 +304,6 @@ public class OpQueryEssStatus extends OpEss {
 			mess.add(pr.freeze_point.node);
 			mess.add(pr.sensor_error);
 			mess.add(pr.salinity);
-			mess.add(pr.black_ice_signal);
 			mess.queryProps();
 			logQuery(pr.surface_status);
 			logQuery(pr.surface_temp.node);
@@ -312,7 +311,28 @@ public class OpQueryEssStatus extends OpEss {
 			logQuery(pr.freeze_point.node);
 			logQuery(pr.sensor_error);
 			logQuery(pr.salinity);
-			logQuery(pr.black_ice_signal);
+			return new QueryBlackIce(pr);
+		}
+	}
+
+	/** Phase to query black ice signal value */
+	protected class QueryBlackIce extends Phase {
+		private final PavementSensorsTable.Row pr;
+		private QueryBlackIce(PavementSensorsTable.Row r) {
+			pr = r;
+		}
+
+		@SuppressWarnings("unchecked")
+		protected Phase poll(CommMessage mess) throws IOException {
+			mess.add(pr.black_ice_signal);
+			try {
+				mess.queryProps();
+				logQuery(pr.black_ice_signal);
+			}
+			catch (NoSuchName e) {
+				logError("essSurfaceBlackIceSignal: " +
+					e.getMessage());
+			}
 			return new QueryPavementFriction(pr);
 		}
 	}
