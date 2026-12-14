@@ -263,7 +263,7 @@ dependencies = [
 
 [[package]]
 name = "bulb"
-version = "5.92.3"
+version = "5.92.4"
 dependencies = [
  "base64 0.23.1",
  "cfg-if",
@@ -863,7 +863,7 @@ dependencies = [
 
 [[package]]
 name = "honeybee"
-version = "5.92.3"
+version = "5.92.4"
 dependencies = [
  "anyhow",
  "argh",
@@ -1205,7 +1205,7 @@ checksum = "47e1ffaa40ddd1f3ed91f717a33c8c0ee23fff369e3aa8772b9605cc1d22f4c3"
 
 [[package]]
 name = "mayfly"
-version = "5.92.3"
+version = "5.92.4"
 dependencies = [
  "argh",
  "axum",
@@ -1438,7 +1438,7 @@ dependencies = [
 
 [[package]]
 name = "pollinator"
-version = "5.92.3"
+version = "5.92.4"
 dependencies = [
  "argh",
  "bb8",
@@ -1634,7 +1634,7 @@ checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "rendzina"
-version = "5.92.3"
+version = "5.92.4"
 dependencies = [
  "fstr",
  "gift",
@@ -1648,7 +1648,7 @@ dependencies = [
 
 [[package]]
 name = "resin"
-version = "5.92.3"
+version = "5.92.4"
 dependencies = [
  "bb8",
  "bb8-postgres",
@@ -1669,7 +1669,7 @@ dependencies = [
 
 [[package]]
 name = "resources"
-version = "5.92.3"
+version = "5.92.4"
 
 [[package]]
 name = "ring"
@@ -1905,7 +1905,7 @@ dependencies = [
 
 [[package]]
 name = "shelter"
-version = "5.92.3"
+version = "5.92.4"
 dependencies = [
  "cidr",
  "http",
