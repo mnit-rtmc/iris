@@ -426,9 +426,12 @@ li.changed {
   flex-direction: column-reverse;
   position: fixed;
   position-anchor: --extents-anchor;
-  top: revert;
   bottom: anchor(top);
   max-height: 90%;
+
+  /* Clear changes from .dropdown */
+  position-area: revert;
+  top: revert;
 }
 div:hover > .dropdown.hoverable {
   display: flex;
