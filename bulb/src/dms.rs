@@ -432,6 +432,7 @@ impl DmsAnc {
                 .style(format!("anchor-name:--{mc_line}"))
                 .value(cur_line)
                 .list("") // Disable browser dropdown
+                .autocomplete("off") // Disable browser dropdown for autocomplete
                 .data_("dropdown-list", &mc_choice)
                 .data_("cur", cur_line);
             if let Some(font) = dms.font_definition().font(font_num) {
