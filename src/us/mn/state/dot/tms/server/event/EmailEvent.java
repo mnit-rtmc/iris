@@ -1,6 +1,6 @@
 /*
  * IRIS -- Intelligent Roadway Information System
- * Copyright (C) 2024  Minnesota Department of Transportation
+ * Copyright (C) 2024-2026  Minnesota Department of Transportation
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,6 +18,7 @@ import java.sql.Timestamp;
 import java.util.HashMap;
 import java.util.Map;
 import us.mn.state.dot.tms.EventType;
+import us.mn.state.dot.tms.utils.SString;
 
 /**
  * Email events in database.
@@ -29,24 +30,28 @@ public class EmailEvent extends BaseEvent {
 	/** Is the specified event an email event? */
 	static private boolean isEmailEvent(EventType et) {
 		return EventType.ACTION_PLAN_SYSTEM == et ||
-		       EventType.GATE_ARM_SYSTEM == et;
+		       EventType.GATE_ARM_FAULT == et ||
+		       EventType.GATE_ARM_SYSTEM_DISABLE == et ||
+		       EventType.GATE_ARM_COMM_FAIL == et ||
+		       EventType.GATE_ARM_CONFLICT_OPEN == et ||
+		       EventType.GATE_ARM_CONFLICT_CLOSED == et;
 	}
-
-	/** Message subject */
-	private final String subject;
 
 	/** Message text */
 	private final String message;
 
+	/** User ID */
+	private final String user_id;
+
 	/** Create a new email event.
 	 * @param et Event type.
-	 * @param sub Subject.
-	 * @param msg Message text. */
-	public EmailEvent(EventType et, String sub, String msg) {
+	 * @param msg Message text.
+	 * @param uid User ID. */
+	public EmailEvent(EventType et, String msg, String uid) {
 		super(et);
 		assert isEmailEvent(et);
-		subject = sub;
 		message = msg;
+		user_id = SString.truncate(uid, 15);
 	}
 
 	/** Get the event config name */
@@ -67,8 +72,8 @@ public class EmailEvent extends BaseEvent {
 		HashMap<String, Object> map = new HashMap<String, Object>();
 		map.put("event_date", new Timestamp(event_date.getTime()));
 		map.put("event_desc", event_type.id);
-		map.put("subject", subject);
 		map.put("message", message);
+		map.put("user_id", user_id);
 		return map;
 	}
 }

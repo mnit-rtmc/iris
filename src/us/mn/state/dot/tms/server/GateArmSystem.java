@@ -1,6 +1,6 @@
 /*
  * IRIS -- Intelligent Roadway Information System
- * Copyright (C) 2013-2025  Minnesota Department of Transportation
+ * Copyright (C) 2013-2026  Minnesota Department of Transportation
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -25,6 +25,7 @@ import us.mn.state.dot.tms.GeoLoc;
 import us.mn.state.dot.tms.Road;
 import us.mn.state.dot.tms.SystemAttrEnum;
 import us.mn.state.dot.tms.utils.DevelCfg;
+import us.mn.state.dot.tms.server.event.EmailEvent;
 
 /**
  * The Gate Arm System contains static methods which act on the entire gate
@@ -66,14 +67,13 @@ public class GateArmSystem {
 	}
 
 	/** Disable gate arm configuration */
-	static public void disable(String name, String reason) {
+	static public void disable(String msg, String uid) {
 		if (isEnabledFile())
 			DELETE_FLAG = CONFIG_ENABLE_FILE.delete();
 		ENABLED = false;
-		String msg = reason + ": " + name;
 		logStderr(CONFIG_ENABLE_FILE.toString() + " " + msg +
 			" " + getAdvice());
-		sendEmailAlert("Gate arm system disabled (" + msg + ")");
+		logEmailEv(EventType.GATE_ARM_SYSTEM_DISABLE, msg, uid);
 	}
 
 	/** Get advice to log */
@@ -110,22 +110,23 @@ public class GateArmSystem {
 		}
 	}
 
-	/** Send an email alert */
-	static public void sendEmailAlert(String msg) {
-		EmailHandler.send(EventType.GATE_ARM_SYSTEM, "Gate Arm ALERT",
-			msg);
+	/** Log an email event */
+	static public void logEmailEv(EventType et, String msg, String uid) {
+		BaseObjectImpl.logEvent(new EmailEvent(et, msg, uid));
 	}
 
 	/** Check all gate arms for a GeoLoc change.  This needs to be fast,
 	 * but the current algorithm is a linear scan...
 	 * @param loc GeoLoc to check.
 	 * @param reason Reason for check. */
-	static public void checkDisable(GeoLoc loc, String reason) {
+	static public void checkDisable(GeoLoc loc, String reason, String uid) {
 		Iterator<GateArm> it = GateArmHelper.iterator();
 		while (it.hasNext()) {
 			GateArm ga = it.next();
 			if (loc == ga.getGeoLoc()) {
-				disable(loc.getName(), reason);
+				String msg = reason + ": '" + loc.getName() +
+					"'";
+				disable(msg, uid);
 				return;
 			}
 		}

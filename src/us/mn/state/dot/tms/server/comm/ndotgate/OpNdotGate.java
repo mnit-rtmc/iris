@@ -20,7 +20,6 @@ package us.mn.state.dot.tms.server.comm.ndotgate;
 import static us.mn.state.dot.tms.server.comm.ndotgate.NdotGatePoller.NDOTGATE_LOG;
 
 import us.mn.state.dot.tms.GateArmState;
-import us.mn.state.dot.tms.User;
 import us.mn.state.dot.tms.server.GateArmImpl;
 import us.mn.state.dot.tms.server.comm.ControllerProperty;
 import us.mn.state.dot.tms.server.comm.OpDevice;

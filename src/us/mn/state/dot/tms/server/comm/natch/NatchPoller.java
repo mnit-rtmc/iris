@@ -1,6 +1,6 @@
 /*
  * IRIS -- Intelligent Roadway Information System
- * Copyright (C) 2021-2025  Minnesota Department of Transportation
+ * Copyright (C) 2021-2026  Minnesota Department of Transportation
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,7 +19,6 @@ import us.mn.state.dot.tms.CommLink;
 import us.mn.state.dot.tms.Controller;
 import us.mn.state.dot.tms.ControllerIO;
 import us.mn.state.dot.tms.DeviceRequest;
-import us.mn.state.dot.tms.User;
 import us.mn.state.dot.tms.server.AlarmImpl;
 import us.mn.state.dot.tms.server.BeaconImpl;
 import us.mn.state.dot.tms.server.ControllerImpl;
@@ -227,8 +226,7 @@ public class NatchPoller extends BasePoller implements AlarmPoller,
 
 	/** Send new indications to an LCS array.
 	 * @param lcs LCS array.
-	 * @param ind New lane use indications.
-	 * @param o User who deployed the indications. */
+	 * @param lock New lane use indications lock. */
 	@Override
 	public void sendIndications(LcsImpl lcs, String lock) {
 		// FIXME

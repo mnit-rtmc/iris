@@ -186,8 +186,10 @@ public class ActionPlanImpl extends BaseObjectImpl implements ActionPlan {
 	 * @param name Object name.
 	 * @param reason Reason for disabling. */
 	public void testGateArmDisable(String name, String reason) {
-		if (ActionPlanHelper.countGateArms(this) > 0)
-			GateArmSystem.disable(name, reason);
+		if (ActionPlanHelper.countGateArms(this) > 0) {
+			String msg = reason + ": '" + name + "'";
+			GateArmSystem.disable(msg, getProcUser());
+		}
 	}
 
 	/** Administrator notes */

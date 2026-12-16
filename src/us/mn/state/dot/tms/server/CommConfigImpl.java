@@ -1,6 +1,6 @@
 /*
  * IRIS -- Intelligent Roadway Information System
- * Copyright (C) 2020-2025  Minnesota Department of Transportation
+ * Copyright (C) 2020-2026  Minnesota Department of Transportation
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -116,8 +116,10 @@ public class CommConfigImpl extends BaseObjectImpl implements CommConfig {
 	 * @param name Object name.
 	 * @param reason Reason for disabling. */
 	public void testGateArmDisable(String name, String reason) {
-		if (protocol.isGateArm())
-			GateArmSystem.disable(name, reason);
+		if (protocol.isGateArm()) {
+			String msg = reason + ": '" + name + "'";
+			GateArmSystem.disable(msg, getProcUser());
+		}
 	}
 
 	/** Description of communication config */

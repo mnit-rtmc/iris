@@ -78,9 +78,6 @@ dms_page_on_max_secs	10.0
 dms_page_on_min_secs	0.5
 dms_send_confirmation_enable	false
 dms_update_font_table	true
-email_rate_limit_hours	0
-email_sender_server	
-email_smtp_host	
 gate_arm_alert_timeout_secs	90
 gps_jitter_m	100
 help_trouble_ticket_enable	false
@@ -368,7 +365,10 @@ COPY event.event_description (event_desc_id, description) FROM stdin;
 305	Gate Arm CHANGE
 306	Gate Arm CLOSING
 307	Gate Arm CLOSED
-308	Gate Arm SYSTEM
+308	Gate Arm SYSTEM DISABLE
+309	Gate Arm COMM FAIL
+310	Gate Arm CONFLICT OPEN
+311	Gate Arm CONFLICT CLOSED
 401	Meter event
 402	Meter LOCK
 403	Max-Pressure event
@@ -394,12 +394,12 @@ CREATE TABLE event.email_event (
     id SERIAL PRIMARY KEY,
     event_date TIMESTAMP WITH time zone DEFAULT NOW() NOT NULL,
     event_desc INTEGER NOT NULL REFERENCES event.event_description,
-    subject VARCHAR(32) NOT NULL,
-    message VARCHAR NOT NULL
+    message VARCHAR NOT NULL,
+    user_id VARCHAR(15)
 );
 
 CREATE VIEW email_event_view AS
-    SELECT ev.id, event_date, ed.description, subject, message
+    SELECT ev.id, event_date, ed.description, message, user_id
     FROM event.email_event ev
     JOIN event.event_description ed ON ev.event_desc = ed.event_desc_id;
 GRANT SELECT ON email_event_view TO PUBLIC;
