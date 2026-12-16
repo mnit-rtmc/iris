@@ -394,12 +394,12 @@ CREATE TABLE event.email_event (
     id SERIAL PRIMARY KEY,
     event_date TIMESTAMP WITH time zone DEFAULT NOW() NOT NULL,
     event_desc INTEGER NOT NULL REFERENCES event.event_description,
-    subject VARCHAR(32) NOT NULL,
-    message VARCHAR NOT NULL
+    message VARCHAR NOT NULL,
+    user_id VARCHAR(15)
 );
 
 CREATE VIEW email_event_view AS
-    SELECT ev.id, event_date, ed.description, subject, message
+    SELECT ev.id, event_date, ed.description, message, user_id
     FROM event.email_event ev
     JOIN event.event_description ed ON ev.event_desc = ed.event_desc_id;
 GRANT SELECT ON email_event_view TO PUBLIC;

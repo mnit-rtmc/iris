@@ -52,12 +52,10 @@ public class ActionPlanSystem {
 	{
 		if (userTriggersAlert(usr)) {
 			EventType et = EventType.ACTION_PLAN_SYSTEM;
-			String sub = "IRIS Action Plan Alert";
-			String msg = "User " + usr +
-				(active ? " actived" : " deactivated") +
-				" action plan " + "'" + pname + "' on " +
-				new Date().toString();
-			BaseObjectImpl.logEvent(new EmailEvent(et, sub, msg));
+			String msg = "Action plan '" + pname + "' " +
+				(active ? "activated" : "deactivated") +
+				" on " + new Date().toString();
+			BaseObjectImpl.logEvent(new EmailEvent(et, msg, usr));
 		}
 	}
 }

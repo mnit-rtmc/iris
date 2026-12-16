@@ -122,7 +122,7 @@ public class GateArmImpl extends DeviceImpl implements GateArm {
 		control_mode = GateArmControlMode.NORMAL;
 		arm_state = GateArmState.UNKNOWN;
 		interlock = GateArmInterlock.NONE;
-		GateArmSystem.disable(n, "create gate arm");
+		disableSystem("create gate arm");
 	}
 
 	/** Create a gate arm */
@@ -177,12 +177,19 @@ public class GateArmImpl extends DeviceImpl implements GateArm {
 	public void doDestroy() throws TMSException {
 		super.doDestroy();
 		geo_loc.notifyRemove();
-		GateArmSystem.disable(name, "destroy gate arm");
+		disableSystem("destroy gate arm");
+	}
+
+	/** Disable the gate arm system */
+	private void disableSystem(String msg) {
+		msg = msg + ": '" + name + "'";
+		GateArmSystem.disable(msg, getProcUser());
 	}
 
 	/** Log an email event */
 	private void logEmailEv(EventType et) {
-		GateArmSystem.logEmailEv(et, name);
+		String msg = "'" + name + "'";
+		GateArmSystem.logEmailEv(et, msg, getProcUser());
 	}
 
 	/** Device location */
@@ -203,7 +210,7 @@ public class GateArmImpl extends DeviceImpl implements GateArm {
 	protected void updateControllerPin(ControllerImpl oc, int op,
 		ControllerImpl nc, int np)
 	{
-		GateArmSystem.disable(name, "update controller/pin");
+		disableSystem("update controller/pin");
 		super.updateControllerPin(oc, op, nc, np);
 	}
 
@@ -228,7 +235,7 @@ public class GateArmImpl extends DeviceImpl implements GateArm {
 	/** Set the verification camera preset */
 	public void doSetPreset(CameraPreset cp) throws TMSException {
 		if (!objectEquals(cp, preset)) {
-			GateArmSystem.disable(name, "set preset");
+			disableSystem("set preset");
 			store.update(this, "preset", cp);
 			setPreset(cp);
 		}
@@ -246,7 +253,7 @@ public class GateArmImpl extends DeviceImpl implements GateArm {
 	/** Set the opposing traffic flag */
 	@Override
 	public void setOpposing(boolean ot) {
-		GateArmSystem.disable(name, "set opposing");
+		disableSystem("set opposing");
 		opposing = ot;
 	}
 
@@ -270,7 +277,7 @@ public class GateArmImpl extends DeviceImpl implements GateArm {
 	/** Set the downstream hashtag */
 	@Override
 	public void setDownstreamHashtag(String ds) {
-		GateArmSystem.disable(name, "set downstream_hashtag");
+		disableSystem("set downstream_hashtag");
 		downstream_hashtag = ds;
 	}
 
@@ -293,7 +300,7 @@ public class GateArmImpl extends DeviceImpl implements GateArm {
 	protected void sendDeviceRequest(DeviceRequest dr) {
 		DeviceRequest req = GateArmSystem.checkRequest(dr);
 		if (req == DeviceRequest.DISABLE_SYSTEM)
-			GateArmSystem.disable(name, "system disable");
+			disableSystem("request disable");
 		else if (req != null) {
 			checkTimeout();
 			GateArmPoller p = getGateArmPoller();
@@ -320,7 +327,7 @@ public class GateArmImpl extends DeviceImpl implements GateArm {
 			store.update(this, "control_mode", gcm.ordinal());
 		}
 		catch (TMSException e) {
-			GateArmSystem.disable(name, "DB control_mode");
+			disableSystem("DB control_mode");
 			logError("setControlModeNotify: " + e.getMessage());
 			return;
 		}
@@ -354,7 +361,7 @@ public class GateArmImpl extends DeviceImpl implements GateArm {
 			store.update(this, "arm_state", gas.ordinal());
 		}
 		catch (TMSException e) {
-			GateArmSystem.disable(name, "DB arm_state");
+			disableSystem("DB arm_state");
 			logError("setArmStateNotify: " + e.getMessage());
 			return;
 		}
@@ -553,7 +560,7 @@ public class GateArmImpl extends DeviceImpl implements GateArm {
 				store.update(this, "interlock", lk.ordinal());
 			}
 			catch (TMSException e) {
-				GateArmSystem.disable(name, "DB interlock");
+				disableSystem("DB interlock");
 				logError("setInterlockNotify: " +
 					e.getMessage());
 				return;

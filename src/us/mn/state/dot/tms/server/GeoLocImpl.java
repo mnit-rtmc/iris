@@ -1,6 +1,6 @@
 /*
  * IRIS -- Intelligent Roadway Information System
- * Copyright (C) 2005-2024  Minnesota Department of Transportation
+ * Copyright (C) 2005-2026  Minnesota Department of Transportation
  * Copyright (C) 2014       AHMCT, University of California
  * Copyright (C) 2016-2017  SRF Consulting Group
  *
@@ -176,7 +176,7 @@ public class GeoLocImpl extends BaseObjectImpl implements GeoLoc {
 	/** Set the roadway road */
 	@Override
 	public void setRoadway(Road r) {
-		GateArmSystem.checkDisable(this, "set roadway");
+		GateArmSystem.checkDisable(this, "set roadway", getProcUser());
 		roadway = r;
 	}
 
@@ -206,7 +206,7 @@ public class GeoLocImpl extends BaseObjectImpl implements GeoLoc {
 	/** Set the roadway direction */
 	@Override
 	public void setRoadDir(short d) {
-		GateArmSystem.checkDisable(this, "set road_dir");
+		GateArmSystem.checkDisable(this, "set road_dir", getProcUser());
 		road_dir = d;
 	}
 
