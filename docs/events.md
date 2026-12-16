@@ -31,14 +31,17 @@ Table Name                | View
 `client_event`            | `client_event_view`
 `comm_event`              | `comm_event_view`
 `detector_event`          | `detector_event_view`
+`email_event`             | `email_event_view`
 `gate_arm_event`          | `gate_arm_event_view`
 `incident`                | `incident_view`
 `incident_update`         | `incident_update_view`
 `lcs_event`               | `lcs_event_view`
+`max_pressure_event`      | `max_pressure_event_view`
 `meter_event`             | `meter_event_view`
 `meter_lock_event`        | `meter_lock_event_view`
 `price_message_event`     | `price_message_event_view`
 `sign_event`              | `sign_event_view`
+`simple_meter_event`      | `simple_meter_event_view`
 `tag_read_event`          | `tag_read_event_view`
 `travel_time_event`       | `travel_time_event_view`
 `weather_sensor_sample`   | `weather_sensor_sample_view`
