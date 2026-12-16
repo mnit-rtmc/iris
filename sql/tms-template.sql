@@ -365,7 +365,10 @@ COPY event.event_description (event_desc_id, description) FROM stdin;
 305	Gate Arm CHANGE
 306	Gate Arm CLOSING
 307	Gate Arm CLOSED
-308	Gate Arm SYSTEM
+308	Gate Arm SYSTEM DISABLE
+309	Gate Arm COMM FAIL
+310	Gate Arm CONFLICT OPEN
+311	Gate Arm CONFLICT CLOSED
 401	Meter event
 402	Meter LOCK
 403	Max-Pressure event

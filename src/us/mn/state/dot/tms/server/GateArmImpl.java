@@ -27,6 +27,7 @@ import us.mn.state.dot.tms.ActionPlanHelper;
 import us.mn.state.dot.tms.CameraPreset;
 import us.mn.state.dot.tms.ChangeVetoException;
 import us.mn.state.dot.tms.DeviceRequest;
+import us.mn.state.dot.tms.EventType;
 import us.mn.state.dot.tms.GateArm;
 import us.mn.state.dot.tms.GateArmControlMode;
 import us.mn.state.dot.tms.GateArmHelper;
@@ -38,7 +39,6 @@ import us.mn.state.dot.tms.ItemStyle;
 import us.mn.state.dot.tms.Road;
 import us.mn.state.dot.tms.SystemAttrEnum;
 import us.mn.state.dot.tms.TMSException;
-import static us.mn.state.dot.tms.server.GateArmSystem.sendEmailAlert;
 import us.mn.state.dot.tms.server.comm.DevicePoller;
 import us.mn.state.dot.tms.server.comm.GateArmPoller;
 import us.mn.state.dot.tms.server.event.GateArmEvent;
@@ -178,6 +178,11 @@ public class GateArmImpl extends DeviceImpl implements GateArm {
 		super.doDestroy();
 		geo_loc.notifyRemove();
 		GateArmSystem.disable(name, "destroy gate arm");
+	}
+
+	/** Log an email event */
+	private void logEmailEv(EventType et) {
+		GateArmSystem.logEmailEv(et, name);
 	}
 
 	/** Device location */
@@ -356,9 +361,9 @@ public class GateArmImpl extends DeviceImpl implements GateArm {
 		arm_state = gas;
 		notifyAttribute("armState");
 		if (gas == GateArmState.UNKNOWN)
-			sendEmailAlert("COMMUNICATION FAILED: " + name);
+			logEmailEv(EventType.GATE_ARM_COMM_FAIL);
 		if (gas == GateArmState.FAULT)
-			sendEmailAlert("FAULT: " + name);
+			logEmailEv(EventType.GATE_ARM_FAULT);
 		updateStyles();
 	}
 
@@ -568,7 +573,7 @@ public class GateArmImpl extends DeviceImpl implements GateArm {
 		if (c != open_conflict) {
 			open_conflict = c;
 			if (c)
-				sendEmailAlert("OPEN CONFLICT: " + name);
+				logEmailEv(EventType.GATE_ARM_CONFLICT_OPEN);
 		}
 	}
 
@@ -580,7 +585,7 @@ public class GateArmImpl extends DeviceImpl implements GateArm {
 		if (c != close_conflict) {
 			close_conflict = c;
 			if (c)
-				sendEmailAlert("CLOSE CONFLICT: " + name);
+				logEmailEv(EventType.GATE_ARM_CONFLICT_CLOSED);
 		}
 	}
 

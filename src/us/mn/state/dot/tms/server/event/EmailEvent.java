@@ -1,6 +1,6 @@
 /*
  * IRIS -- Intelligent Roadway Information System
- * Copyright (C) 2024  Minnesota Department of Transportation
+ * Copyright (C) 2024-2026  Minnesota Department of Transportation
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -29,7 +29,11 @@ public class EmailEvent extends BaseEvent {
 	/** Is the specified event an email event? */
 	static private boolean isEmailEvent(EventType et) {
 		return EventType.ACTION_PLAN_SYSTEM == et ||
-		       EventType.GATE_ARM_SYSTEM == et;
+		       EventType.GATE_ARM_FAULT == et ||
+		       EventType.GATE_ARM_SYSTEM_DISABLE == et ||
+		       EventType.GATE_ARM_COMM_FAIL == et ||
+		       EventType.GATE_ARM_CONFLICT_OPEN == et ||
+		       EventType.GATE_ARM_CONFLICT_CLOSED == et;
 	}
 
 	/** Message subject */
