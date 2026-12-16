@@ -78,9 +78,6 @@ dms_page_on_max_secs	10.0
 dms_page_on_min_secs	0.5
 dms_send_confirmation_enable	false
 dms_update_font_table	true
-email_rate_limit_hours	0
-email_sender_server	
-email_smtp_host	
 gate_arm_alert_timeout_secs	90
 gps_jitter_m	100
 help_trouble_ticket_enable	false

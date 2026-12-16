@@ -46,9 +46,6 @@ System Attribute                 | Description
 `dms_page_on_min_secs`           | Minimum selectable [DMS] page on time (seconds)
 `dms_send_confirmation_enable`   | Enable a confirmation dialog box when the [DMS] Send button is pressed
 `dms_update_font_table`          | Enable the updating of the [DMS] controller font table to match the font table in IRIS
-`email_rate_limit_hours`         | Hours to wait before sending duplicate emails
-`email_sender_server`            | Sender email address of IRIS server
-`email_smtp_host`                | SMTP host for sending email
 `gate_arm_alert_timeout_secs`    | Time to wait before sending gate arm alerts after comm failure
 `gps_jitter_m`                   | Threshold (m) for GPS change to update device location
 `help_trouble_ticket_enable`     | Enable help menu item for creating trouble tickets
